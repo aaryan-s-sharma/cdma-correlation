@@ -8,8 +8,6 @@ python run_all.py     # regenerates figures/01..04
 pytest -q             # code properties, single-user BER, decorrelator
 ```
 
-The derivations behind each step are in [`report/cdma_study_report.pdf`](report/cdma_study_report.pdf).
-
 | Step | Script | Question | Result |
 |---|---|---|---|
 | 1 | `01_codes.py` | What makes a good spreading code? | m-sequence autocorrelation takes only the values N and −1. Gold cross-correlation stays in {−9, −1, 7} at every shift. Walsh codes are orthogonal only when aligned. |
@@ -26,7 +24,7 @@ The derivations behind each step are in [`report/cdma_study_report.pdf`](report/
 ## Step 3: multiple-access interference
 ![](figures/03_multiuser.png)
 
-Most textbooks give the interference term as (K−1)/(3N). The factor 1/3 is 2/3 from sub-chip timing offsets times 1/2 from a random carrier phase. This simulation is real baseband with whole-chip delays, so (K−1)/N is the right comparison. Both curves are plotted, and the report derives the difference.
+Most textbooks give the interference term as (K−1)/(3N). The factor 1/3 is 2/3 from sub-chip timing offsets times 1/2 from a random carrier phase. This simulation is real baseband with whole-chip delays, so (K−1)/N is the right comparison. Both curves are plotted.
 
 ## Step 4: near-far problem and the decorrelating detector
 ![](figures/04_near_far.png)
@@ -37,7 +35,6 @@ cdma/codes.py   LFSR m-sequences, Gold families (preferred pairs m=5,7), Walsh-H
 cdma/link.py    spread/despread, multi-user channel (delays, powers, AWGN), BPSK and Gaussian-approximation theory, decorrelator
 scripts/        01–04, one per step
 tests/          property and end-to-end tests
-report/         LaTeX source and PDF of the report
 ```
 
 ## Possible extensions
